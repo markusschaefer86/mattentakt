@@ -16,41 +16,50 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body data-phase="idle">
+  <div id="watermark" class="watermark" aria-hidden="true"></div>
+
   <header class="top">
     <div class="brand">
       <img id="brandLogo" class="brand-logo" src="./assets/app-logo.png" alt="MattenTakt Logo" />
       <div class="brand-text">
         <h1>MattenTakt</h1>
-        <p class="tagline">Ringer-Timer</p>
+        <p class="tagline" data-i18n="tagline">Ringer-Timer</p>
       </div>
     </div>
     <div class="top-actions">
-      <button id="helpBtn" class="ghost icon" type="button" aria-label="Hilfe" title="So funktioniert's">?</button>
-      <button id="installBtn" class="ghost" hidden>Installieren</button>
+      <button id="settingsBtn" class="ghost icon" type="button" aria-label="Einstellungen" data-i18n-aria="settings" title="Einstellungen">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      </button>
+      <button id="helpBtn" class="ghost icon" type="button" aria-label="Hilfe" data-i18n-aria="help" title="Hilfe">?</button>
     </div>
   </header>
 
   <main>
     <section id="setupView">
-      <p class="section-label">Vorlage</p>
+      <button id="startBtn" class="primary start" type="button" data-i18n="start">Start</button>
+      <p class="total-line"><span data-i18n="total">Gesamtzeit</span> <strong id="setupTotal">21:00</strong></p>
+
+      <p class="section-label" data-i18n="template">Vorlage</p>
       <div class="presets" id="presets">
-        <button class="preset" data-preset="ringen">Ringen</button>
-        <button class="preset" data-preset="bodenkampf">Bodenkampf</button>
-        <button class="preset" data-preset="custom">Individuell</button>
+        <button class="preset" data-preset="ringen" data-i18n="presetRingen">Ringen</button>
+        <button class="preset" data-preset="bodenkampf" data-i18n="presetBodenkampf">Bodenkampf</button>
+        <button class="preset" data-preset="custom" data-i18n="presetCustom">Individuell</button>
       </div>
 
-      <p class="section-label" id="customLabel" hidden>Eigene</p>
-      <div class="presets" id="customPresets"></div>
-      <button id="savePresetBtn" class="mini save-preset" type="button">+ Aktuelle Werte als Vorlage</button>
+      <div class="presets custom-row" id="customPresets"></div>
+      <button id="savePresetBtn" class="mini save-preset" type="button" data-i18n="savePreset">+ Aktuelle Werte als Vorlage</button>
       <form id="presetForm" class="preset-form" hidden>
-        <input id="presetName" type="text" maxlength="24" placeholder="Name, z. B. Sparring" autocomplete="off" />
-        <button type="submit" class="mini">Speichern</button>
-        <button type="button" id="presetCancel" class="mini">Abbrechen</button>
+        <input id="presetName" type="text" maxlength="24" placeholder="Name, z. B. Sparring" data-i18n-ph="presetName" autocomplete="off" />
+        <button type="submit" class="mini" data-i18n="save">Speichern</button>
+        <button type="button" id="presetCancel" class="mini" data-i18n="cancel">Abbrechen</button>
       </form>
 
-      <div class="card">
+      <div class="card setup-card">
         <div class="row">
-          <span>Vorbereitung</span>
+          <span data-i18n="prepare">Vorbereitung</span>
           <div class="stepper">
             <button class="step" data-field="prepare" data-delta="-1" aria-label="Vorbereitung verringern">−</button>
             <input id="out-prepare" class="value-input" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" spellcheck="false" aria-label="Vorbereitung in Minuten und Sekunden" value="00:10" />
@@ -58,7 +67,7 @@
           </div>
         </div>
         <div class="row">
-          <span>Belastung</span>
+          <span data-i18n="work">Belastung</span>
           <div class="stepper">
             <button class="step" data-field="work" data-delta="-1" aria-label="Belastung verringern">−</button>
             <input id="out-work" class="value-input" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" spellcheck="false" aria-label="Belastung in Minuten und Sekunden" value="03:00" />
@@ -66,7 +75,7 @@
           </div>
         </div>
         <div class="row">
-          <span>Pause</span>
+          <span data-i18n="rest">Pause</span>
           <div class="stepper">
             <button class="step" data-field="rest" data-delta="-1" aria-label="Pause verringern">−</button>
             <input id="out-rest" class="value-input" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" spellcheck="false" aria-label="Pause in Minuten und Sekunden" value="01:00" />
@@ -74,7 +83,7 @@
           </div>
         </div>
         <div class="row">
-          <span>Runden</span>
+          <span data-i18n="rounds">Runden</span>
           <div class="stepper">
             <button class="step" data-field="rounds" data-delta="-1" aria-label="Runden verringern">−</button>
             <input id="out-rounds" class="value-input" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" spellcheck="false" aria-label="Anzahl Runden" value="5" />
@@ -83,50 +92,20 @@
         </div>
       </div>
 
-      <p class="hint tip">Tipp: Auf eine Zahl tippen und direkt eintippen, z. B. <strong>3:00</strong> oder <strong>300</strong>.</p>
+      <p class="hint tip" data-i18n="tip">Tipp: Auf eine Zahl tippen und direkt eintippen, z. B. 3:00 oder 300.</p>
 
-      <div class="card">
-        <div class="row">
-          <span>Vereinslogo</span>
-          <div class="logo-actions">
-            <button id="logoPick" class="mini" type="button">Ändern</button>
-            <button id="logoClear" class="mini" type="button" hidden>Standard</button>
-          </div>
-        </div>
-        <div class="row">
-          <span>Signalton</span>
-          <input type="checkbox" id="soundToggle" role="switch" aria-label="Signalton" />
-        </div>
-        <div class="row" id="voiceRow">
-          <span>Sprachansage</span>
-          <input type="checkbox" id="voiceToggle" role="switch" aria-label="Sprachansage" />
-        </div>
-        <div class="row" id="vibrationRow">
-          <span>Vibration</span>
-          <input type="checkbox" id="vibrationToggle" role="switch" aria-label="Vibration" />
-        </div>
-        <div class="row" id="shareRow" hidden>
-          <span>App weitergeben</span>
-          <button id="shareBtn" class="mini" type="button">Teilen</button>
-        </div>
+      <div class="donate-card" id="startDonate">
+        <h3 data-i18n="donateTitle">Unterstützen</h3>
+        <p data-i18n="donateText">MattenTakt ist kostenlos und werbefrei. Wenn dir der Timer hilft, freue ich mich über einen kleinen Beitrag.</p>
+        <a class="donate-btn" href="https://www.paypal.com/donate/?business=markus.schaefer%40gmx.net&amp;currency_code=EUR" target="_blank" rel="noopener" data-i18n="donateBtn">Mit PayPal spenden</a>
       </div>
 
       <input type="file" id="logoInput" class="visually-hidden" accept="image/*" />
-
-      <button id="startBtn" class="primary">Start</button>
-
-      <p class="hint" id="iosHint" hidden>
-        iPhone: Tippe in Safari auf <strong>Teilen → Zum Home-Bildschirm</strong>, damit der Timer wie eine App startet.
-      </p>
-      <p class="hint">
-        Der Bildschirm bleibt während des Trainings an. Ton kommt erst nach dem ersten Tippen.
-      </p>
     </section>
 
     <section id="timerView" hidden>
       <div class="timer-top">
-        <img id="timerLogo" class="timer-logo" alt="" />
-        <div id="lastRound" class="badge" hidden>Letzte Runde</div>
+        <div id="lastRound" class="badge" data-i18n="lastRound" hidden>Letzte Runde</div>
       </div>
 
       <div class="ring" id="ring" style="--p: 0">
@@ -137,46 +116,158 @@
         </div>
       </div>
 
+      <div class="total-wrap">
+        <div class="total-head">
+          <span data-i18n="total">Gesamtzeit</span>
+          <strong id="totalTime">21:00</strong>
+        </div>
+        <div class="total-track"><div id="totalFill" class="total-fill"></div></div>
+      </div>
+
       <div class="controls">
-        <button id="pauseBtn" class="wide">Pause</button>
-        <button id="skipBtn">Überspringen</button>
-        <button id="stopBtn">Stopp</button>
+        <button id="pauseBtn" class="wide" data-i18n="pause">Pause</button>
+        <button id="skipBtn" data-i18n="skip">Überspringen</button>
+        <button id="addRoundBtn" data-i18n="addRound">+1 Runde</button>
+        <button id="stopBtn" data-i18n="stop">Stopp</button>
       </div>
     </section>
   </main>
 
+  <section id="settingsView" hidden aria-labelledby="settingsTitle">
+    <div class="settings-head">
+      <button id="settingsBack" class="ghost icon" type="button" aria-label="Zurück" data-i18n-aria="back">←</button>
+      <h2 id="settingsTitle" data-i18n="settings">Einstellungen</h2>
+    </div>
+
+    <div class="settings-scroll">
+      <p class="section-label" data-i18n="soundSection">Ton, Stimme &amp; Sprache</p>
+      <div class="card">
+        <div class="row">
+          <span data-i18n="sound">Signalton</span>
+          <input type="checkbox" id="soundToggle" role="switch" aria-label="Signalton" />
+        </div>
+        <div class="row">
+          <span data-i18n="voice">Sprachansage</span>
+          <input type="checkbox" id="voiceToggle" role="switch" aria-label="Sprachansage" />
+        </div>
+        <div class="row" id="vibrationRow">
+          <span data-i18n="vibration">Vibration</span>
+          <input type="checkbox" id="vibrationToggle" role="switch" aria-label="Vibration" />
+        </div>
+        <div class="row" id="voiceGenderRow">
+          <span data-i18n="voiceType">Stimme</span>
+          <select id="voiceGender" class="select" autocomplete="off">
+            <option value="auto" data-i18n="voiceAuto">Automatisch</option>
+            <option value="female" data-i18n="voiceFemale">Weiblich</option>
+            <option value="male" data-i18n="voiceMale">Männlich</option>
+          </select>
+        </div>
+        <div class="row">
+          <span data-i18n="language">Sprache</span>
+          <select id="langSelect" class="select" autocomplete="off">
+            <option value="de">Deutsch</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="ru">Русский</option>
+            <option value="fa">دری</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="section-label" data-i18n="colors">Farben</p>
+      <div class="card">
+        <div class="row">
+          <span data-i18n="phasePrepare">Vorbereitung</span>
+          <input type="color" id="color-prepare" value="#a16207" aria-label="Farbe Vorbereitung" />
+        </div>
+        <div class="row">
+          <span data-i18n="phaseWork">Belastung</span>
+          <input type="color" id="color-work" value="#c1121f" aria-label="Farbe Belastung" />
+        </div>
+        <div class="row">
+          <span data-i18n="phaseRest">Pause</span>
+          <input type="color" id="color-rest" value="#0a5fa8" aria-label="Farbe Pause" />
+        </div>
+        <div class="row">
+          <span data-i18n="phaseDone">Ende</span>
+          <input type="color" id="color-done" value="#5b21b6" aria-label="Farbe Ende" />
+        </div>
+        <div class="row">
+          <span></span>
+          <button id="colorsReset" class="mini" type="button" data-i18n="reset">Standard</button>
+        </div>
+      </div>
+
+      <p class="section-label" data-i18n="clubLogo">Vereinslogo</p>
+      <div class="card">
+        <div class="logo-preview"><img id="logoPreview" alt="Vereinslogo" /></div>
+        <div class="row">
+          <span data-i18n="clubLogo">Vereinslogo</span>
+          <div class="logo-actions">
+            <button id="logoPick" class="mini" type="button" data-i18n="change">Ändern</button>
+            <button id="logoClear" class="mini" type="button" data-i18n="reset" hidden>Standard</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-label" data-i18n="appSection">App</p>
+      <div class="card">
+        <div class="row" id="installRow" hidden>
+          <span data-i18n="install">Installieren</span>
+          <button id="installBtn" class="mini" type="button" data-i18n="install">Installieren</button>
+        </div>
+        <div class="row" id="shareRow" hidden>
+          <span data-i18n="shareApp">App weitergeben</span>
+          <button id="shareBtn" class="mini" type="button" data-i18n="share">Teilen</button>
+        </div>
+        <div class="row">
+          <span data-i18n="versionLabel">Version</span>
+          <span class="muted version" data-i18n="version">MattenTakt 7</span>
+        </div>
+        <div class="row">
+          <span data-i18n="donateShow">Spendenhinweis</span>
+          <input type="checkbox" id="donateToggle" role="switch" aria-label="Spendenhinweis anzeigen" />
+        </div>
+      </div>
+
+      <p class="hint" data-i18n="noteSound">Ton kommt erst nach dem ersten Tippen.</p>
+      <p class="hint" data-i18n="noteScreen">Der Bildschirm bleibt während des Trainings an.</p>
+      <p class="hint" id="iosHint" hidden data-i18n="iosHint">iPhone: In Safari auf Teilen → Zum Home-Bildschirm, damit der Timer wie eine App startet.</p>
+    </div>
+  </section>
+
   <div id="helpOverlay" class="overlay help-overlay" hidden>
     <div class="overlay-card help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
-      <h2 id="helpTitle">So funktioniert MattenTakt</h2>
+      <h2 id="helpTitle" data-i18n="helpTitle">So funktioniert MattenTakt</h2>
 
       <div class="help-demo" id="helpDemo" data-phase="work">
         <div class="help-ring" id="helpRing" style="--p: 0">
           <div class="help-ring-inner">
             <span id="helpPhase">Belastung</span>
             <strong id="helpTime">00:05</strong>
-            <span class="help-round">Runde 1 / 5</span>
+            <span class="help-round" id="helpRound">Runde 1 / 5</span>
           </div>
         </div>
       </div>
 
-      <p class="help-text">Vorlage wählen, <strong>Start</strong> tippen – die Farbe zeigt, was gerade dran ist:</p>
+      <p class="help-text" data-i18n="helpIntro">Vorlage wählen, Start tippen – die Farbe zeigt, was gerade dran ist:</p>
       <ul class="help-legend">
-        <li><span class="dot" data-phase="prepare"></span>Vorbereitung</li>
-        <li><span class="dot" data-phase="work"></span>Belastung</li>
-        <li><span class="dot" data-phase="rest"></span>Pause</li>
+        <li><span class="dot" data-phase="prepare"></span><span data-i18n="prepare">Vorbereitung</span></li>
+        <li><span class="dot" data-phase="work"></span><span data-i18n="work">Belastung</span></li>
+        <li><span class="dot" data-phase="rest"></span><span data-i18n="rest">Pause</span></li>
       </ul>
-      <p class="hint help-hint">Unten jederzeit: Pause, Überspringen, Stopp.</p>
+      <p class="hint help-hint" data-i18n="helpControls">Unten jederzeit: Pause, Überspringen, +1 Runde, Stopp.</p>
 
-      <button id="helpClose" class="primary">Los geht's</button>
+      <button id="helpClose" class="primary" type="button" data-i18n="helpStart">Los geht's</button>
     </div>
   </div>
 
   <div id="doneOverlay" class="overlay" hidden>
     <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
       <div class="emoji" aria-hidden="true">💪</div>
-      <h2 id="doneTitle">Workout geschafft</h2>
-      <p id="doneSummary" class="muted"></p>
-      <button id="doneBack" class="primary">Zurück</button>
+      <h2 id="doneTitle" data-i18n="doneTitle">Einheit geschafft</h2>
+      <div id="doneSummary" class="summary"></div>
+      <button id="doneBack" class="primary" type="button" data-i18n="back">Zurück</button>
     </div>
   </div>
 
