@@ -17,7 +17,7 @@ app_logo_b64 = base64.b64encode((root / "assets" / "app-logo.png").read_bytes())
 app_logo_uri = "data:image/png;base64," + app_logo_b64
 
 replacements = {
-    '<link rel="manifest" href="./manifest.webmanifest" />': "",
+    '<link rel="manifest" href="./manifest.json" />': "",
     '<link rel="icon" type="image/png" href="./icons/icon-192.png" />': "",
     '<link rel="apple-touch-icon" href="./icons/icon-180.png" />': "",
     '<link rel="stylesheet" href="./styles.css" />': "<style>\n" + css + "\n</style>",

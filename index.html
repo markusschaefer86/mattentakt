@@ -6,7 +6,7 @@
   <title>MattenTakt – Ringer-Timer</title>
   <meta name="description" content="MattenTakt: schlanker Intervall-Timer fürs Ringen und Bodenkampf – offline, ohne Konto, ohne Werbung." />
   <meta name="theme-color" content="#0b0f14" />
-  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-180.png" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -118,8 +118,12 @@
 
       <div class="total-wrap">
         <div class="total-head">
-          <span data-i18n="total">Gesamtzeit</span>
-          <strong id="totalTime">21:00</strong>
+          <span class="total-label" data-i18n="total">Gesamtzeit</span>
+          <span class="total-values">
+            <span class="total-elapsed"><span class="arrow" aria-hidden="true">↑</span><span id="totalElapsed">00:00</span></span>
+            <span class="total-sep" aria-hidden="true">/</span>
+            <strong><span class="arrow" aria-hidden="true">↓</span><span id="totalTime">21:00</span></strong>
+          </span>
         </div>
         <div class="total-track"><div id="totalFill" class="total-fill"></div></div>
       </div>
@@ -222,7 +226,7 @@
         </div>
         <div class="row">
           <span data-i18n="versionLabel">Version</span>
-          <span class="muted version" data-i18n="version">MattenTakt 7</span>
+          <span class="muted version" data-i18n="version">MattenTakt 8</span>
         </div>
         <div class="row">
           <span data-i18n="donateShow">Spendenhinweis</span>

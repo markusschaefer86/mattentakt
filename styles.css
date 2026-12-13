@@ -169,8 +169,8 @@ h1 {
 }
 
 .ghost.icon {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border-radius: 50%;
   display: grid;
@@ -178,6 +178,11 @@ h1 {
   font-size: 1.05rem;
   font-weight: 800;
   color: var(--muted);
+  touch-action: manipulation;
+}
+
+.ghost.icon svg {
+  pointer-events: none;
 }
 
 .ghost.icon:active {
@@ -584,10 +589,14 @@ button.start {
 #settingsView {
   position: fixed;
   inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 25;
   display: flex;
   flex-direction: column;
-  background: rgba(9, 13, 18, 0.94);
+  background: rgba(9, 13, 18, 0.96);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   padding: max(12px, env(safe-area-inset-top)) 0 0;
@@ -640,8 +649,8 @@ button.start {
   margin-top: 5px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 15px 16px;
+  gap: 5px;
+  padding: 12px 14px;
   border-radius: var(--radius);
   border: 1px solid rgba(0, 112, 186, 0.4);
   background: linear-gradient(160deg, rgba(0, 112, 186, 0.18), rgba(0, 112, 186, 0.05));
@@ -649,13 +658,13 @@ button.start {
 
 .donate-card h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
 .donate-card p {
-  margin: 0 0 4px;
-  font-size: 0.82rem;
-  line-height: 1.45;
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
   color: var(--muted);
 }
 
@@ -663,12 +672,13 @@ button.start {
   display: block;
   text-align: center;
   text-decoration: none;
-  padding: 12px;
-  border-radius: 12px;
+  margin-top: 2px;
+  padding: 10px;
+  border-radius: 10px;
   background: #0070ba;
   color: #fff;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   box-shadow: 0 10px 24px -12px rgba(0, 112, 186, 0.8);
 }
 
@@ -689,6 +699,10 @@ button.start {
 #timerView {
   position: fixed;
   inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 20;
   --ring: min(88vw, 52vh, 540px);
   display: flex;
@@ -787,10 +801,30 @@ button.start {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: color-mix(in srgb, var(--phase-fg) 78%, transparent);
+  color: var(--phase-fg);
+}
+
+.total-label {
+  opacity: 0.72;
+}
+
+.total-values {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.total-elapsed {
+  opacity: 0.72;
+}
+
+.total-sep {
+  opacity: 0.4;
 }
 
 .total-head strong {
@@ -800,11 +834,20 @@ button.start {
   color: var(--phase-fg);
 }
 
+.total-head .arrow {
+  display: inline-block;
+  margin-right: 2px;
+  font-size: 0.72em;
+  opacity: 0.75;
+}
+
 .total-track {
-  height: 7px;
+  height: 9px;
   border-radius: 999px;
   overflow: hidden;
-  background: color-mix(in srgb, var(--phase-fg) 20%, transparent);
+  background: rgba(255, 255, 255, 0.16);
+  background: color-mix(in srgb, var(--phase-fg) 22%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
 .total-fill {

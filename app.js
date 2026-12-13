@@ -52,11 +52,13 @@
       language: 'Sprache', clubLogo: 'Vereinslogo', change: 'Ändern', appSection: 'App', install: 'Installieren',
       share: 'Teilen', shareApp: 'App weitergeben',
       donateTitle: 'Unterstützen',
-      donateText: 'MattenTakt ist kostenlos und werbefrei. Wenn dir der Timer hilft, freue ich mich über einen kleinen Beitrag.',
+      donateText: 'MattenTakt ist kostenlos und werbefrei. Wenn es dir hilft, freue ich mich über eine kleine Spende.',
       donateBtn: 'Mit PayPal spenden', donateShow: 'Spendenhinweis', notes: 'Hinweise', noteSound: 'Ton kommt erst nach dem ersten Tippen.',
+      installAndroid: 'Installieren: im Chrome-Browser das Menü ⋮ oben rechts öffnen und „App installieren“ wählen. In WhatsApp & Co. geht das nicht.',
+      installIos: 'Installieren: in Safari auf Teilen → „Zum Home-Bildschirm“ → „Hinzufügen“ tippen.',
       noteScreen: 'Der Bildschirm bleibt während des Trainings an.',
       iosHint: 'iPhone: In Safari auf Teilen → Zum Home-Bildschirm, damit der Timer wie eine App startet.',
-      versionLabel: 'Version', version: 'MattenTakt 7',
+      versionLabel: 'Version', version: 'MattenTakt 8',
       lastRound: 'Letzte Runde', round: 'Runde', pause: 'Pause', resume: 'Fortsetzen', skip: 'Überspringen', stop: 'Stopp', addRound: '+1 Runde',
       doneTitle: 'Einheit geschafft', deleteConfirm: 'Vorlage „{name}“ löschen?',
       alertImage: 'Bitte eine Bilddatei auswählen.', alertLogo: 'Logo konnte nicht gespeichert werden. Bitte ein kleineres Bild versuchen.',
@@ -77,11 +79,13 @@
       language: 'Language', clubLogo: 'Club logo', change: 'Change', appSection: 'App', install: 'Install',
       share: 'Share', shareApp: 'Share app',
       donateTitle: 'Support',
-      donateText: "MattenTakt is free and ad-free. If the timer helps you, I'd appreciate a small contribution.",
+      donateText: "MattenTakt is free and ad-free. If it helps you, I'd appreciate a small donation.",
       donateBtn: 'Donate with PayPal', donateShow: 'Donation note', notes: 'Notes', noteSound: 'Sound starts after your first tap.',
+      installAndroid: 'To install: open the ⋮ menu in Chrome and choose “Install app”. This does not work inside WhatsApp etc.',
+      installIos: 'To install: in Safari tap Share → “Add to Home Screen” → “Add”.',
       noteScreen: 'The screen stays on during training.',
       iosHint: 'iPhone: in Safari tap Share → Add to Home Screen to launch the timer like an app.',
-      versionLabel: 'Version', version: 'MattenTakt 7',
+      versionLabel: 'Version', version: 'MattenTakt 8',
       lastRound: 'Last round', round: 'Round', pause: 'Pause', resume: 'Resume', skip: 'Skip', stop: 'Stop', addRound: '+1 round',
       doneTitle: 'Session complete', deleteConfirm: 'Delete preset “{name}”?',
       alertImage: 'Please choose an image file.', alertLogo: 'The logo could not be saved. Try a smaller image.',
@@ -102,11 +106,13 @@
       language: 'Langue', clubLogo: 'Logo du club', change: 'Changer', appSection: 'App', install: 'Installer',
       share: 'Partager', shareApp: "Partager l'app",
       donateTitle: 'Soutenir',
-      donateText: 'MattenTakt est gratuit et sans publicité. Si le minuteur vous aide, je serais ravi d’un petit soutien.',
+      donateText: 'MattenTakt est gratuit et sans publicité. Si cela vous aide, je serais ravi d’un petit don.',
       donateBtn: 'Faire un don via PayPal', donateShow: 'Note de don', notes: 'Remarques', noteSound: 'Le son démarre après le premier toucher.',
+      installAndroid: 'Pour installer : dans Chrome, ouvrez le menu ⋮ en haut à droite et choisissez « Installer l’application ». Cela ne marche pas dans WhatsApp, etc.',
+      installIos: 'Pour installer : dans Safari, touchez Partager → « Sur l’écran d’accueil » → « Ajouter ».',
       noteScreen: "L'écran reste allumé pendant l'entraînement.",
       iosHint: "iPhone : dans Safari, touchez Partager → Sur l'écran d'accueil pour lancer le minuteur comme une app.",
-      versionLabel: 'Version', version: 'MattenTakt 7',
+      versionLabel: 'Version', version: 'MattenTakt 8',
       lastRound: 'Dernière manche', round: 'Manche', pause: 'Pause', resume: 'Reprendre', skip: 'Passer', stop: 'Arrêter', addRound: '+1 manche',
       doneTitle: 'Séance terminée', deleteConfirm: 'Supprimer le modèle « {name} » ?',
       alertImage: 'Veuillez choisir un fichier image.', alertLogo: "Le logo n'a pas pu être enregistré. Essayez une image plus petite.",
@@ -127,11 +133,13 @@
       language: 'Язык', clubLogo: 'Логотип клуба', change: 'Изменить', appSection: 'Приложение', install: 'Установить',
       share: 'Поделиться', shareApp: 'Поделиться приложением',
       donateTitle: 'Поддержать',
-      donateText: 'MattenTakt бесплатен и без рекламы. Если таймер помогает, буду рад небольшой поддержке.',
+      donateText: 'MattenTakt бесплатен и без рекламы. Если он помогает, буду рад небольшому пожертвованию.',
       donateBtn: 'Поддержать через PayPal', donateShow: 'Напоминание о донате', notes: 'Примечания', noteSound: 'Звук включится после первого нажатия.',
+      installAndroid: 'Установка: в Chrome откройте меню ⋮ справа сверху и выберите «Установить приложение». В WhatsApp и т. п. это не работает.',
+      installIos: 'Установка: в Safari нажмите «Поделиться» → «На экран Домой» → «Добавить».',
       noteScreen: 'Экран остаётся включённым во время тренировки.',
       iosHint: 'iPhone: в Safari нажмите «Поделиться» → «На экран Домой», чтобы запускать таймер как приложение.',
-      versionLabel: 'Версия', version: 'MattenTakt 7',
+      versionLabel: 'Версия', version: 'MattenTakt 8',
       lastRound: 'Последний раунд', round: 'Раунд', pause: 'Пауза', resume: 'Продолжить', skip: 'Пропустить', stop: 'Стоп', addRound: '+1 раунд',
       doneTitle: 'Тренировка завершена', deleteConfirm: 'Удалить шаблон «{name}»?',
       alertImage: 'Выберите файл изображения.', alertLogo: 'Не удалось сохранить логотип. Попробуйте изображение меньше.',
@@ -152,11 +160,13 @@
       language: 'زبان', clubLogo: 'لوگوی باشگاه', change: 'تغییر', appSection: 'برنامه', install: 'نصب',
       share: 'اشتراک‌گذاری', shareApp: 'اشتراک‌گذاری برنامه',
       donateTitle: 'پشتیبانی',
-      donateText: 'MattenTakt رایگان و بدون تبلیغ است. اگر این تایمر به شما کمک می‌کند، از کمک کوچک شما خوشحال می‌شوم.',
+      donateText: 'MattenTakt رایگان و بدون تبلیغ است. اگر به شما کمک می‌کند، از کمک کوچک شما خوشحال می‌شوم.',
       donateBtn: 'کمک مالی با PayPal', donateShow: 'یادآوری کمک مالی', notes: 'نکته‌ها', noteSound: 'صدا پس از اولین لمس شروع می‌شود.',
+      installAndroid: 'نصب: در مرورگر Chrome منوی ⋮ در بالا سمت راست را باز کنید و «نصب برنامه» را انتخاب کنید. در واتساپ و امثال آن کار نمی‌کند.',
+      installIos: 'نصب: در Safari روی اشتراک‌گذاری → «افزودن به صفحه اصلی» → «افزودن» بزنید.',
       noteScreen: 'صفحه نمایش در طول تمرین روشن می‌ماند.',
       iosHint: 'آیفون: در سافاری روی اشتراک‌گذاری → افزودن به صفحه اصلی بزنید تا تایمر مثل یک برنامه باز شود.',
-      versionLabel: 'نسخه', version: 'MattenTakt 7',
+      versionLabel: 'نسخه', version: 'MattenTakt 8',
       lastRound: 'راند آخر', round: 'راند', pause: 'توقف', resume: 'ادامه', skip: 'رد کردن', stop: 'پایان', addRound: '+۱ راند',
       doneTitle: 'تمرین تمام شد', deleteConfirm: 'قالب «{name}» حذف شود؟',
       alertImage: 'لطفاً یک فایل تصویری انتخاب کنید.', alertLogo: 'لوگو ذخیره نشد. تصویر کوچک‌تری را امتحان کنید.',
@@ -367,6 +377,7 @@
   const roundLabel = $('roundLabel');
   const lastRoundBadge = $('lastRound');
   const totalTime = $('totalTime');
+  const totalElapsed = $('totalElapsed');
   const totalFill = $('totalFill');
   const pauseBtn = $('pauseBtn');
   const skipBtn = $('skipBtn');
@@ -383,6 +394,11 @@
 
   const canVibrate = typeof navigator.vibrate === 'function';
   const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  const isIOS =
+    /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
   let cfg = loadSettings();
   let run = null;
@@ -965,6 +981,7 @@
     const leftMs = remainingTotalMs(run);
     const elapsed = clamp(totalMs - leftMs, 0, totalMs);
     totalFill.style.width = (totalMs ? (elapsed / totalMs) * 100 : 0).toFixed(2) + '%';
+    totalElapsed.textContent = fmt(Math.floor(elapsed / 1000));
     totalTime.textContent = fmt(leftMs / 1000);
 
     pauseBtn.textContent = run.paused ? t('resume') : t('pause');
@@ -1055,7 +1072,7 @@
     startDonate.hidden = !cfg.donate;
     for (const key of COLOR_KEYS) colorInputs[key].value = cfg.colors[key];
 
-    installRow.hidden = !deferredInstall;
+    installRow.hidden = isStandalone;
     shareRow.hidden = !isShareable;
   }
 
@@ -1210,6 +1227,7 @@
    * ------------------------------------------------------------------ */
 
   function openSettings() {
+    if (settingsOpen) return;
     settingsOpen = true;
     settingsView.hidden = false;
     document.body.classList.add('settings-open');
@@ -1225,6 +1243,12 @@
   }
 
   settingsBtn.addEventListener('click', openSettings);
+  // Manche Mobilbrowser verschlucken den click nach einem leichten Wischen.
+  settingsBtn.addEventListener('pointerup', (event) => {
+    if (event.pointerType === 'mouse') return;
+    event.preventDefault();
+    openSettings();
+  });
   settingsBack.addEventListener('click', closeSettings);
 
   soundToggle.addEventListener('change', () => {
@@ -1514,7 +1538,10 @@
   });
 
   installBtn.addEventListener('click', async () => {
-    if (!deferredInstall) return;
+    if (!deferredInstall) {
+      alert(t(isIOS ? 'installIos' : 'installAndroid'));
+      return;
+    }
     deferredInstall.prompt();
     try {
       await deferredInstall.userChoice;
@@ -1534,17 +1561,19 @@
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
     });
+
+    // Nach einem Update einmal neu laden, damit die neue Version sicher aktiv ist.
+    let reloadingForUpdate = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloadingForUpdate || !navigator.serviceWorker.controller) return;
+      reloadingForUpdate = true;
+      location.reload();
+    });
   }
 
   /* ------------------------------------------------------------------ *
    *  Start
    * ------------------------------------------------------------------ */
-
-  const isIOS =
-    /iP(hone|ad|od)/.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const isStandalone =
-    window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
   iosHint.hidden = !(isIOS && !isStandalone);
 

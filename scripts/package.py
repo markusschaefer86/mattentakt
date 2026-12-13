@@ -11,7 +11,7 @@ dist = root / "dist"
 dist.mkdir(exist_ok=True)
 out = dist / "matten-takt-website.zip"
 
-site_files = ["index.html", "styles.css", "app.js", "manifest.webmanifest", "sw.js"]
+site_files = ["index.html", "styles.css", "app.js", "manifest.json", "sw.js"]
 asset_files = sorted(
     p for p in [*(root / "assets").rglob("*"), *(root / "icons").rglob("*")] if p.is_file()
 )

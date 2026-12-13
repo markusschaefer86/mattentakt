@@ -17,8 +17,9 @@ gewählten Sprache, eigenen Vorlagen und einer kurzen Hilfe-Animation.
     × zum Löschen
 - **Direkte Eingabe**: Auf eine Zahl tippen und Minuten:Sekunden (z. B. `3:00`) oder
   Sekunden (`180`) eintippen – kein hundertfaches Drücken. Große +/−-Knöpfe für den Rest.
-- **Vollbild-Timer** mit Fortschrittsring und **Gesamtzeit-Leiste**: zeigt jederzeit, wie viel
-  der gesamten Einheit schon geschafft ist. Phasenfarben: Vorbereitung = gold,
+- **Vollbild-Timer** mit Fortschrittsring und **Gesamtzeit-Leiste**: zeigt jederzeit die
+  **verstrichene** (von 0 aufwärts) und die **verbleibende** Gesamtzeit (abwärts) sowie den
+  Fortschritt der ganzen Einheit. Phasenfarben: Vorbereitung = gold,
   Belastung = rot, Pause = blau, Ende = violett (alle änderbar).
 - **+1 Runde** mitten im Training – die Gesamtzeit wächst automatisch mit.
 - **Töne wie auf der Matte**: Anpfiff-Pfeife bei Start und nach der Pause, Schlussglocke am
@@ -82,7 +83,7 @@ greifen weder Service Worker noch Installation (PWA braucht HTTP/HTTPS).
 1. Auf <https://github.com/new> ein **öffentliches** Repository anlegen, z. B. `matten-takt`
    (GitHub Pages ist bei privaten Repos in der kostenlosen Variante nicht verfügbar).
 2. Den **Inhalt dieses Ordners** (`ringer-timer/`) ins Repository hochladen – also
-   `index.html`, `styles.css`, `app.js`, `sw.js`, `manifest.webmanifest`, `assets/` und
+   `index.html`, `styles.css`, `app.js`, `sw.js`, `manifest.json`, `assets/` und
    `icons/` direkt ins Wurzelverzeichnis (per „Add file → Upload files“ oder `git push`).
 3. Im Repository: **Settings → Pages** → *Build and deployment* → **Source: Deploy from a
    branch** → Branch **main** / Ordner **/(root)** → **Save**.
@@ -98,8 +99,16 @@ Danach startet die App im Vollbild ohne Browserleiste und funktioniert offline.
 In der App selbst gibt es unter **Einstellungen → App weitergeben** einen Teilen-Knopf
 (nur auf der gehosteten HTTPS-Adresse sichtbar).
 
+**Wichtig zum Installieren:** Immer im echten Chrome öffnen. In WhatsApp, Instagram & Co.
+läuft ein eingebauter Browser, der keine PWA installieren kann – dort erscheint auch der
+Installieren-Knopf nicht. Über die App: **Einstellungen → App → Installieren** (zeigt die
+Anleitung, falls Chrome den Installationsdialog nicht von selbst anbietet).
+Die Datei heißt bewusst `manifest.json` (nicht `.webmanifest`), weil GitHub Pages JSON
+zuverlässig mit dem richtigen Inhaltstyp ausliefert – nur damit erkennt Chrome die App als
+installierbar.
+
 **Zum Aktualisieren** die geänderten Dateien ins Repository legen und in `sw.js` die
-Cache-Version erhöhen (`matten-takt-v7` → `v8`), damit installierte Geräte das Update laden.
+Cache-Version erhöhen (`matten-takt-v8` → `v9`), damit installierte Geräte das Update laden.
 GitHub Pages veröffentlicht automatisch nach jedem Push.
 
 > Alternativ lässt sich statt des Ordnerinhalts auch nur der Inhalt von `dist/` hochladen
@@ -139,7 +148,7 @@ direkt hochzuladen.
 
 | Was | Wo |
 | --- | --- |
-| App-Name | `index.html` (Titel/Überschrift), `manifest.webmanifest` |
+| App-Name | `index.html` (Titel/Überschrift), `manifest.json` |
 | Vorlagen | `app.js`, Konstante `PRESETS`; Buttons in `index.html` |
 | Standard-Phasenfarben | `app.js`, Konstante `DEFAULT_COLORS` (in der App änderbar) |
 | Texte / Übersetzungen | `app.js`, Wörterbuch `I18N` |
@@ -150,7 +159,7 @@ direkt hochzuladen.
 | Spenden-Link | `index.html`, Knopf in `#startDonate` |
 
 Nach Änderungen an Dateien, die im Service Worker zwischengespeichert werden, in `sw.js`
-die Cache-Version erhöhen (`matten-takt-v7` → `v8`), damit installierte Geräte das Update bekommen.
+die Cache-Version erhöhen (`matten-takt-v8` → `v9`), damit installierte Geräte das Update bekommen.
 
 Das Vereinslogo lässt sich außerdem direkt in der App ändern (Einstellungen → Vereinslogo).
 Es wird nur lokal auf dem Gerät gespeichert und auf ca. 640 px verkleinert.
@@ -177,8 +186,8 @@ ringer-timer/
 ├─ index.html            Aufbau der App (Startseite, Timer, Einstellungen, Hilfe)
 ├─ styles.css            Aussehen inkl. Vollbild-Phasenfarben und Wasserzeichen
 ├─ app.js                Timer, Ton, Sprachansage, Sprachen, Farben, Vorlagen, Logo
-├─ manifest.webmanifest  App-Name, Icons, Vollbild-Modus
-├─ sw.js                 Offline-Cache (Version matten-takt-v7)
+├─ manifest.json  App-Name, Icons, Vollbild-Modus
+├─ sw.js                 Offline-Cache (Version matten-takt-v8)
 ├─ assets/
 │  ├─ app-logo.png       App-Logo (Kopfzeile, Grundlage für Icons)
 │  └─ logo.png           Standard-Vereinslogo (Wasserzeichen)
