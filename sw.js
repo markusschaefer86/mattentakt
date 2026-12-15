@@ -1,6 +1,6 @@
 /* MattenTakt – Offline-Cache
  * Bei Änderungen an der App die Version erhöhen (v2 -> v3 ...). */
-const CACHE = 'matten-takt-v9';
+const CACHE = 'matten-takt-v10';
 
 const ASSETS = [
   './',

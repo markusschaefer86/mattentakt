@@ -31,6 +31,7 @@
     mode: 'ringen',
     lang: 'de',
     voiceGender: 'auto',
+    timeFormat: 'min',
     donate: true,
     colors: { ...DEFAULT_COLORS },
   };
@@ -52,6 +53,7 @@
       prepare: 'Vorbereitung', work: 'Belastung', rest: 'Pause', rounds: 'Runden',
       tip: 'Tipp: Auf eine Zahl tippen und direkt eintippen, z. B. 3:00 oder 300.',
       soundSection: 'Ton, Stimme & Sprache', sound: 'Signalton', voice: 'Sprachansage', voiceType: 'Stimme',
+      displaySection: 'Anzeige', timeFormat: 'Timer-Anzeige', timeFormatMin: 'Minuten (03:00)', timeFormatSec: 'Sekunden (180)',
       voiceAuto: 'Automatisch', voiceFemale: 'Weiblich', voiceMale: 'Männlich', vibration: 'Vibration',
       colors: 'Farben', phasePrepare: 'Vorbereitung', phaseWork: 'Belastung', phaseRest: 'Pause', phaseDone: 'Ende', reset: 'Standard',
       language: 'Sprache', clubLogo: 'Vereinslogo', change: 'Ändern', appSection: 'App', install: 'Installieren',
@@ -63,7 +65,7 @@
       installIos: 'Installieren: in Safari auf Teilen → „Zum Home-Bildschirm“ → „Hinzufügen“ tippen.',
       noteScreen: 'Der Bildschirm bleibt während des Trainings an.',
       iosHint: 'iPhone: In Safari auf Teilen → Zum Home-Bildschirm, damit der Timer wie eine App startet.',
-      versionLabel: 'Version', version: 'MattenTakt 9',
+      versionLabel: 'Version', version: 'MattenTakt 10',
       lastRound: 'Letzte Runde', round: 'Runde', pause: 'Pause', resume: 'Fortsetzen', skip: 'Überspringen', stop: 'Stopp', addRound: '+1 Runde',
       doneTitle: 'Einheit geschafft', deleteConfirm: 'Vorlage „{name}“ löschen?',
       alertImage: 'Bitte eine Bilddatei auswählen.', alertLogo: 'Logo konnte nicht gespeichert werden. Bitte ein kleineres Bild versuchen.',
@@ -79,6 +81,7 @@
       prepare: 'Preparation', work: 'Work', rest: 'Rest', rounds: 'Rounds',
       tip: 'Tip: tap a number and type it directly, e.g. 3:00 or 300.',
       soundSection: 'Sound, voice & language', sound: 'Sound', voice: 'Voice announcements', voiceType: 'Voice',
+      displaySection: 'Display', timeFormat: 'Timer display', timeFormatMin: 'Minutes (03:00)', timeFormatSec: 'Seconds (180)',
       voiceAuto: 'Automatic', voiceFemale: 'Female', voiceMale: 'Male', vibration: 'Vibration',
       colors: 'Colors', phasePrepare: 'Preparation', phaseWork: 'Work', phaseRest: 'Rest', phaseDone: 'Finish', reset: 'Default',
       language: 'Language', clubLogo: 'Club logo', change: 'Change', appSection: 'App', install: 'Install',
@@ -90,7 +93,7 @@
       installIos: 'To install: in Safari tap Share → “Add to Home Screen” → “Add”.',
       noteScreen: 'The screen stays on during training.',
       iosHint: 'iPhone: in Safari tap Share → Add to Home Screen to launch the timer like an app.',
-      versionLabel: 'Version', version: 'MattenTakt 9',
+      versionLabel: 'Version', version: 'MattenTakt 10',
       lastRound: 'Last round', round: 'Round', pause: 'Pause', resume: 'Resume', skip: 'Skip', stop: 'Stop', addRound: '+1 round',
       doneTitle: 'Session complete', deleteConfirm: 'Delete preset “{name}”?',
       alertImage: 'Please choose an image file.', alertLogo: 'The logo could not be saved. Try a smaller image.',
@@ -106,6 +109,7 @@
       prepare: 'Préparation', work: 'Effort', rest: 'Repos', rounds: 'Manches',
       tip: 'Astuce : touchez un chiffre et saisissez directement, p. ex. 3:00 ou 300.',
       soundSection: 'Son, voix et langue', sound: 'Son', voice: 'Annonces vocales', voiceType: 'Voix',
+      displaySection: 'Affichage', timeFormat: 'Affichage du minuteur', timeFormatMin: 'Minutes (03:00)', timeFormatSec: 'Secondes (180)',
       voiceAuto: 'Automatique', voiceFemale: 'Féminine', voiceMale: 'Masculine', vibration: 'Vibration',
       colors: 'Couleurs', phasePrepare: 'Préparation', phaseWork: 'Effort', phaseRest: 'Repos', phaseDone: 'Fin', reset: 'Défaut',
       language: 'Langue', clubLogo: 'Logo du club', change: 'Changer', appSection: 'App', install: 'Installer',
@@ -117,7 +121,7 @@
       installIos: 'Pour installer : dans Safari, touchez Partager → « Sur l’écran d’accueil » → « Ajouter ».',
       noteScreen: "L'écran reste allumé pendant l'entraînement.",
       iosHint: "iPhone : dans Safari, touchez Partager → Sur l'écran d'accueil pour lancer le minuteur comme une app.",
-      versionLabel: 'Version', version: 'MattenTakt 9',
+      versionLabel: 'Version', version: 'MattenTakt 10',
       lastRound: 'Dernière manche', round: 'Manche', pause: 'Pause', resume: 'Reprendre', skip: 'Passer', stop: 'Arrêter', addRound: '+1 manche',
       doneTitle: 'Séance terminée', deleteConfirm: 'Supprimer le modèle « {name} » ?',
       alertImage: 'Veuillez choisir un fichier image.', alertLogo: "Le logo n'a pas pu être enregistré. Essayez une image plus petite.",
@@ -133,6 +137,7 @@
       prepare: 'Подготовка', work: 'Нагрузка', rest: 'Отдых', rounds: 'Раунды',
       tip: 'Совет: коснитесь числа и введите его, напр. 3:00 или 300.',
       soundSection: 'Звук, голос и язык', sound: 'Звук', voice: 'Голосовые объявления', voiceType: 'Голос',
+      displaySection: 'Отображение', timeFormat: 'Отображение таймера', timeFormatMin: 'Минуты (03:00)', timeFormatSec: 'Секунды (180)',
       voiceAuto: 'Автоматически', voiceFemale: 'Женский', voiceMale: 'Мужской', vibration: 'Вибрация',
       colors: 'Цвета', phasePrepare: 'Подготовка', phaseWork: 'Нагрузка', phaseRest: 'Отдых', phaseDone: 'Финиш', reset: 'По умолчанию',
       language: 'Язык', clubLogo: 'Логотип клуба', change: 'Изменить', appSection: 'Приложение', install: 'Установить',
@@ -144,7 +149,7 @@
       installIos: 'Установка: в Safari нажмите «Поделиться» → «На экран Домой» → «Добавить».',
       noteScreen: 'Экран остаётся включённым во время тренировки.',
       iosHint: 'iPhone: в Safari нажмите «Поделиться» → «На экран Домой», чтобы запускать таймер как приложение.',
-      versionLabel: 'Версия', version: 'MattenTakt 9',
+      versionLabel: 'Версия', version: 'MattenTakt 10',
       lastRound: 'Последний раунд', round: 'Раунд', pause: 'Пауза', resume: 'Продолжить', skip: 'Пропустить', stop: 'Стоп', addRound: '+1 раунд',
       doneTitle: 'Тренировка завершена', deleteConfirm: 'Удалить шаблон «{name}»?',
       alertImage: 'Выберите файл изображения.', alertLogo: 'Не удалось сохранить логотип. Попробуйте изображение меньше.',
@@ -160,6 +165,7 @@
       prepare: 'آماده‌سازی', work: 'فعالیت', rest: 'استراحت', rounds: 'راندها',
       tip: 'نکته: روی عدد بزنید و مستقیم وارد کنید، مثلاً 3:00 یا 300.',
       soundSection: 'صدا، گوینده و زبان', sound: 'صدا', voice: 'اعلان صوتی', voiceType: 'صدا',
+      displaySection: 'نمایش', timeFormat: 'نمایش تایمر', timeFormatMin: 'دقیقه (03:00)', timeFormatSec: 'ثانیه (180)',
       voiceAuto: 'خودکار', voiceFemale: 'زنانه', voiceMale: 'مردانه', vibration: 'لرزش',
       colors: 'رنگ‌ها', phasePrepare: 'آماده‌سازی', phaseWork: 'فعالیت', phaseRest: 'استراحت', phaseDone: 'پایان', reset: 'پیش‌فرض',
       language: 'زبان', clubLogo: 'لوگوی باشگاه', change: 'تغییر', appSection: 'برنامه', install: 'نصب',
@@ -171,7 +177,7 @@
       installIos: 'نصب: در Safari روی اشتراک‌گذاری → «افزودن به صفحه اصلی» → «افزودن» بزنید.',
       noteScreen: 'صفحه نمایش در طول تمرین روشن می‌ماند.',
       iosHint: 'آیفون: در سافاری روی اشتراک‌گذاری → افزودن به صفحه اصلی بزنید تا تایمر مثل یک برنامه باز شود.',
-      versionLabel: 'نسخه', version: 'MattenTakt 9',
+      versionLabel: 'نسخه', version: 'MattenTakt 10',
       lastRound: 'راند آخر', round: 'راند', pause: 'توقف', resume: 'ادامه', skip: 'رد کردن', stop: 'پایان', addRound: '+۱ راند',
       doneTitle: 'تمرین تمام شد', deleteConfirm: 'قالب «{name}» حذف شود؟',
       alertImage: 'لطفاً یک فایل تصویری انتخاب کنید.', alertLogo: 'لوگو ذخیره نشد. تصویر کوچک‌تری را امتحان کنید.',
@@ -189,6 +195,12 @@
   const fmt = (totalSeconds) => {
     const s = Math.max(0, Math.ceil(totalSeconds));
     return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  };
+
+  // Große Timer-Anzeige: entweder Minuten:Sekunden (03:00) oder nur Sekunden (180).
+  const fmtTimer = (totalSeconds) => {
+    const s = Math.max(0, Math.ceil(totalSeconds));
+    return cfg.timeFormat === 'sec' ? String(s) : fmt(s);
   };
 
   function t(key, vars) {
@@ -287,6 +299,7 @@
         if (typeof saved.mode === 'string') settings.mode = saved.mode;
         if (typeof saved.lang === 'string' && I18N[saved.lang]) settings.lang = saved.lang;
         if (['auto', 'female', 'male'].includes(saved.voiceGender)) settings.voiceGender = saved.voiceGender;
+        if (saved.timeFormat === 'sec' || saved.timeFormat === 'min') settings.timeFormat = saved.timeFormat;
         if (saved.colors && typeof saved.colors === 'object') {
           for (const key of COLOR_KEYS) {
             if (validColor(saved.colors[key])) settings.colors[key] = saved.colors[key].toLowerCase();
@@ -359,6 +372,7 @@
   const vibrationToggle = $('vibrationToggle');
   const vibrationRow = $('vibrationRow');
   const langSelect = $('langSelect');
+  const timeFormatSelect = $('timeFormat');
   const donateToggle = $('donateToggle');
   const startDonate = $('startDonate');
   const colorsReset = $('colorsReset');
@@ -551,6 +565,14 @@
   function clearPhaseTheme() {
     document.body.style.removeProperty('--phase-bg');
     document.body.style.removeProperty('--phase-fg');
+  }
+
+  // Steuert die Schriftgröße der Timer-Ziffern: Sekunden (max. 3 Ziffern) dürfen
+  // deutlich größer dargestellt werden als Minuten:Sekunden (5 Zeichen).
+  function applyTimeFormat() {
+    const format = cfg.timeFormat === 'sec' ? 'sec' : 'min';
+    timerView.dataset.timeFormat = format;
+    helpDemo.dataset.timeFormat = format;
   }
 
   function updateHelpTheme() {
@@ -1057,7 +1079,7 @@
     releaseScreen();
     document.body.dataset.phase = 'done';
     setPhaseTheme('done');
-    timeDisplay.textContent = '00:00';
+    timeDisplay.textContent = fmtTimer(0);
     ring.style.setProperty('--p', 100);
     totalFill.style.width = '100%';
     totalTime.textContent = '00:00';
@@ -1149,7 +1171,7 @@
   function render() {
     if (!run) return;
     const remaining = Math.max(0, run.endAt - Date.now());
-    timeDisplay.textContent = fmt(remaining / 1000);
+    timeDisplay.textContent = fmtTimer(remaining / 1000);
     phaseLabel.textContent = t(run.phase);
     roundLabel.textContent = `${t('round')} ${run.round} / ${run.totalRounds}`;
     lastRoundBadge.hidden = !(run.phase === 'work' && run.round === run.totalRounds);
@@ -1248,6 +1270,7 @@
     vibrationToggle.checked = cfg.vibration;
     vibrationRow.hidden = !canVibrate;
     langSelect.value = cfg.lang;
+    timeFormatSelect.value = cfg.timeFormat;
     donateToggle.checked = cfg.donate;
     startDonate.hidden = !cfg.donate;
     for (const key of COLOR_KEYS) colorInputs[key].value = cfg.colors[key];
@@ -1466,6 +1489,13 @@
     speak(t('voiceOn'));
   });
 
+  timeFormatSelect.addEventListener('change', () => {
+    cfg.timeFormat = timeFormatSelect.value === 'sec' ? 'sec' : 'min';
+    saveSettings();
+    applyTimeFormat();
+    if (run) render();
+  });
+
   donateToggle.addEventListener('change', () => {
     cfg.donate = donateToggle.checked;
     saveSettings();
@@ -1600,7 +1630,7 @@
 
     helpDemo.dataset.phase = 'work';
     helpPhase.textContent = t('work');
-    helpTime.textContent = '00:30';
+    helpTime.textContent = fmtTimer(30);
     helpRound.textContent = `${t('round')} 1 / 5`;
     helpRing.style.setProperty('--p', 0);
     updateHelpTheme();
@@ -1617,7 +1647,7 @@
 
       helpDemo.dataset.phase = step.phase;
       helpPhase.textContent = t(step.phase);
-      helpTime.textContent = fmt(step.seconds * (1 - ratio));
+      helpTime.textContent = fmtTimer(step.seconds * (1 - ratio));
       helpRing.style.setProperty('--p', (ratio * 100).toFixed(2));
       helpRound.textContent = `${t('round')} 1 / 5`;
       updateHelpTheme();
@@ -1766,6 +1796,7 @@
     }
   }
 
+  applyTimeFormat();
   applyColors();
   applyLanguage();
   applyLogo();

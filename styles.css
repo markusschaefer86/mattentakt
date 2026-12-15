@@ -704,7 +704,7 @@ button.start {
   bottom: 0;
   left: 0;
   z-index: 20;
-  --ring: min(88vw, 52vh, 540px);
+  --ring: min(94vw, 58vh, 620px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -750,15 +750,15 @@ button.start {
 }
 
 .ring-inner {
-  width: 86%;
-  height: 86%;
+  width: 90%;
+  height: 90%;
   border-radius: 50%;
   background: var(--phase-bg, #0b0f14);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--ring) * 0.012);
+  gap: calc(var(--ring) * 0.01);
   text-align: center;
 }
 
@@ -771,13 +771,19 @@ button.start {
 }
 
 #timeDisplay {
-  font-size: calc(var(--ring) * 0.29);
+  font-size: calc(var(--ring) * 0.33);
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
   color: var(--phase-fg);
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.16);
+}
+
+/* Nur Sekunden (max. 3 Ziffern): dürfen deutlich größer sein als mm:ss */
+#timerView[data-time-format="sec"] #timeDisplay {
+  font-size: calc(var(--ring) * 0.46);
 }
 
 #roundLabel {
@@ -1067,6 +1073,10 @@ button.start {
   color: var(--demo-fg, #fff);
 }
 
+.help-demo[data-time-format="sec"] #helpTime {
+  font-size: 2.1rem;
+}
+
 .help-round {
   font-size: 0.58rem;
   color: color-mix(in srgb, var(--demo-fg, #fff) 72%, transparent);
@@ -1199,6 +1209,69 @@ button.start {
   }
 }
 
+/* Querformat auf dem Handy: Ring links, Gesamtzeit & Steuerung rechts –
+ * so bleibt die große Zeit auch im Querformat deutlich lesbar. */
+@media (orientation: landscape) and (max-height: 560px) and (min-width: 640px) {
+  #timerView {
+    --ring: min(82vh, 46vw, 440px);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "ring top"
+      "ring total"
+      "ring controls";
+    align-content: center;
+    align-items: center;
+    justify-items: center;
+    column-gap: clamp(16px, 3vw, 32px);
+    row-gap: 8px;
+    padding: calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 22px)
+      calc(env(safe-area-inset-bottom) + 10px) calc(env(safe-area-inset-left) + 22px);
+  }
+
+  [dir="rtl"] #timerView {
+    grid-template-areas:
+      "top ring"
+      "total ring"
+      "controls ring";
+  }
+
+  #timerView .timer-top {
+    grid-area: top;
+    align-self: end;
+  }
+
+  #timerView .ring {
+    grid-area: ring;
+  }
+
+  #timerView .total-wrap {
+    grid-area: total;
+    width: 100%;
+    max-width: 430px;
+    justify-self: stretch;
+  }
+
+  #timerView .controls {
+    grid-area: controls;
+    width: 100%;
+    max-width: 430px;
+    justify-self: stretch;
+    align-self: start;
+  }
+
+  #timerView .controls button {
+    padding: 10px 3px;
+    font-size: clamp(0.72rem, 1.9vw, 0.86rem);
+  }
+
+  #timerView .controls .wide {
+    padding: 11px 8px;
+    font-size: 0.98rem;
+  }
+}
+
 /* Sehr schmale Geräte */
 @media (max-width: 359px) {
   body {
@@ -1231,8 +1304,10 @@ button.start {
   }
 
   .select {
-    max-width: 130px;
-    font-size: 0.84rem;
+    max-width: 146px;
+    padding-left: 10px;
+    padding-right: 26px;
+    font-size: 0.8rem;
   }
 
   .controls button {

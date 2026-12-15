@@ -19,7 +19,11 @@ gewählten Sprache, eigenen Vorlagen und einer kurzen Hilfe-Animation.
   Sekunden (`180`) eintippen – kein hundertfaches Drücken. Große +/−-Knöpfe für den Rest.
 - **Vollbild-Timer** mit Fortschrittsring und **Gesamtzeit-Leiste**: zeigt jederzeit die
   **verstrichene** (von 0 aufwärts) und die **verbleibende** Gesamtzeit (abwärts) sowie den
-  Fortschritt der ganzen Einheit. Phasenfarben: Vorbereitung = gold,
+  Fortschritt der ganzen Einheit. Die große Zeit ist deutlich größer als früher und lässt sich
+  unter **Einstellungen → Anzeige → Timer-Anzeige** umstellen: **Minuten & Sekunden** (`03:00`)
+  oder **nur Sekunden** (`180`) – die Sekundenanzeige nutzt den Platz im Ring optimal aus und
+  wird noch größer dargestellt. Im Querformat liegt der Ring neben Gesamtzeit und Steuerung.
+  Phasenfarben: Vorbereitung = gold,
   Belastung = rot, Pause = blau, Ende = violett (alle änderbar).
 - **+1 Runde** mitten im Training – die Gesamtzeit wächst automatisch mit.
 - **Töne wie auf der Matte**: kräftige Anpfiff-Pfeife bei Start und nach der Pause, laute
@@ -32,6 +36,7 @@ gewählten Sprache, eigenen Vorlagen und einer kurzen Hilfe-Animation.
   sondern starten mit kurzem Abstand zu den Tönen – das vermeidet Ruckeln auf Android.
 - **Einstellungen** über das Zahnrad neben dem **?**, gruppiert in:
   - **Ton, Stimme & Sprache**: Signalton, Sprachansage, Vibration, Stimme, Sprache
+  - **Anzeige**: Timer-Anzeige (Minuten:Sekunden oder nur Sekunden)
   - **Farben**: Phasenfarben inkl. „Standard“
   - **Vereinslogo**: eigenes Bild wählen oder Standard wiederherstellen
   - **App**: Installieren, Teilen, Version, Spendenhinweis ein/aus
@@ -111,7 +116,7 @@ zuverlässig mit dem richtigen Inhaltstyp ausliefert – nur damit erkennt Chrom
 installierbar.
 
 **Zum Aktualisieren** die geänderten Dateien ins Repository legen und in `sw.js` die
-Cache-Version erhöhen (`matten-takt-v9` → `v10`), damit installierte Geräte das Update laden.
+Cache-Version erhöhen (`matten-takt-v10` → `v11`), damit installierte Geräte das Update laden.
 GitHub Pages veröffentlicht automatisch nach jedem Push.
 
 > Alternativ lässt sich auch der Inhalt von `dist/matten-takt-website.zip` hochladen – darin
@@ -162,7 +167,7 @@ direkt hochzuladen.
 | Spenden-Link | `index.html`, Knopf in `#startDonate` |
 
 Nach Änderungen an Dateien, die im Service Worker zwischengespeichert werden, in `sw.js`
-die Cache-Version erhöhen (`matten-takt-v9` → `v10`), damit installierte Geräte das Update bekommen.
+die Cache-Version erhöhen (`matten-takt-v10` → `v11`), damit installierte Geräte das Update bekommen.
 
 Das Vereinslogo lässt sich außerdem direkt in der App ändern (Einstellungen → Vereinslogo).
 Es wird nur lokal auf dem Gerät gespeichert und auf ca. 640 px verkleinert.
@@ -192,7 +197,7 @@ ringer-timer/
 ├─ styles.css            Aussehen inkl. Vollbild-Phasenfarben und Wasserzeichen
 ├─ app.js                Timer, Ton, Sprachansage, Sprachen, Farben, Vorlagen, Logo
 ├─ manifest.json  App-Name, Icons, Vollbild-Modus
-├─ sw.js                 Offline-Cache (Version matten-takt-v9)
+├─ sw.js                 Offline-Cache (Version matten-takt-v10)
 ├─ assets/
 │  ├─ app-logo.png       App-Logo (Kopfzeile, Grundlage für Icons)
 │  └─ logo.png           Standard-Vereinslogo (Wasserzeichen)
