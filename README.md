@@ -22,12 +22,14 @@ gewählten Sprache, eigenen Vorlagen und einer kurzen Hilfe-Animation.
   Fortschritt der ganzen Einheit. Phasenfarben: Vorbereitung = gold,
   Belastung = rot, Pause = blau, Ende = violett (alle änderbar).
 - **+1 Runde** mitten im Training – die Gesamtzeit wächst automatisch mit.
-- **Töne wie auf der Matte**: Anpfiff-Pfeife bei Start und nach der Pause, Schlussglocke am
-  Ende der Einheit, kurze Signale bei Phasenwechsel und in den letzten Sekunden.
+- **Töne wie auf der Matte**: kräftige Anpfiff-Pfeife bei Start und nach der Pause, laute
+  Schlussglocke am Ende der Einheit, kurze Signale bei Phasenwechsel und in den letzten
+  Sekunden – bewusst auf hohe Lautstärke ausgelegt.
 - **Sprachansage** (standardmäßig **aus**, im Menü einschaltbar): „Vorbereitung“, „Pause“,
   „Runde 2“, „Letzte Runde“, „Los“ und ein 3-2-1-Countdown. Die Ansagen kommen in der
   **eingestellten Sprache**; die **Stimme** ist wählbar (weiblich / männlich / automatisch),
-  soweit das Gerät passende Stimmen hat.
+  soweit das Gerät passende Stimmen hat. Ansagen werden nicht mehr hart abgeschnitten,
+  sondern starten mit kurzem Abstand zu den Tönen – das vermeidet Ruckeln auf Android.
 - **Einstellungen** über das Zahnrad neben dem **?**, gruppiert in:
   - **Ton, Stimme & Sprache**: Signalton, Sprachansage, Vibration, Stimme, Sprache
   - **Farben**: Phasenfarben inkl. „Standard“
@@ -43,7 +45,8 @@ gewählten Sprache, eigenen Vorlagen und einer kurzen Hilfe-Animation.
 - **Zusammenfassung** am Ende: Runden, Belastungs- und Pausenzeit sowie Gesamtzeit.
 - **Hilfe** über den **?**-Knopf (Demo der Farben und des Ablaufs) – öffnet sich nicht
   ungefragt.
-- **Bildschirm bleibt an** (Wake Lock API, wo unterstützt)
+- **Bildschirm bleibt an**: Wake Lock API auf Android und ab iOS 18.4; auf älteren iPhones
+  bzw. wo die API nicht greift, hält ein stummer Video-Loop den Bildschirm wach.
 - Offline nutzbar, keine Werbung, kein Konto, keine Datenübertragung
 
 ## Sprachen
@@ -108,12 +111,12 @@ zuverlässig mit dem richtigen Inhaltstyp ausliefert – nur damit erkennt Chrom
 installierbar.
 
 **Zum Aktualisieren** die geänderten Dateien ins Repository legen und in `sw.js` die
-Cache-Version erhöhen (`matten-takt-v8` → `v9`), damit installierte Geräte das Update laden.
+Cache-Version erhöhen (`matten-takt-v9` → `v10`), damit installierte Geräte das Update laden.
 GitHub Pages veröffentlicht automatisch nach jedem Push.
 
-> Alternativ lässt sich statt des Ordnerinhalts auch nur der Inhalt von `dist/` hochladen
-> (dort liegt `index.html` bereits neben allen Dateien). Der Rest des Projekts bleibt dann
-> außerhalb des Repos.
+> Alternativ lässt sich auch der Inhalt von `dist/matten-takt-website.zip` hochladen – darin
+> liegen `index.html`, `styles.css`, `app.js`, `manifest.json`, `sw.js` sowie `assets/` und
+> `icons/` bereits direkt im Wurzelverzeichnis.
 
 ## Ohne Hosting weitergeben
 
@@ -159,7 +162,7 @@ direkt hochzuladen.
 | Spenden-Link | `index.html`, Knopf in `#startDonate` |
 
 Nach Änderungen an Dateien, die im Service Worker zwischengespeichert werden, in `sw.js`
-die Cache-Version erhöhen (`matten-takt-v8` → `v9`), damit installierte Geräte das Update bekommen.
+die Cache-Version erhöhen (`matten-takt-v9` → `v10`), damit installierte Geräte das Update bekommen.
 
 Das Vereinslogo lässt sich außerdem direkt in der App ändern (Einstellungen → Vereinslogo).
 Es wird nur lokal auf dem Gerät gespeichert und auf ca. 640 px verkleinert.
@@ -167,13 +170,15 @@ Es wird nur lokal auf dem Gerät gespeichert und auf ca. 640 px verkleinert.
 ## Bekannte Grenzen (bewusst schlank gehalten)
 
 - **iPhone**: kein Vibrations-API im Browser – Vibration wird dort automatisch ausgeblendet.
-  Ton läuft nur, wenn das iPhone nicht stumm geschaltet ist (bzw. je nach iOS-Version).
-  Die Sprachansage nutzt die Systemstimmen des Geräts.
+  Die App setzt den Audio-Modus auf Wiedergabe, damit die Töne auch bei stummgeschaltetem
+  Klingelton laut über den Lautsprecher kommen; die Sprachansage nutzt die Systemstimmen.
+  Die Gerätelautstärke (Medienlautstärke) sollte natürlich aufgedreht sein.
 - **Fehlende Stimme**: Hat das Gerät keine Stimme für die gewählte Sprache, bleibt die
   Ansage in dieser Sprache stumm (der Timer und alle Töne laufen normal weiter).
 - **Bildschirm sperren** pausiert die Timer-JavaScript-Ausführung. Die App hält den Bildschirm
-  deshalb wach (iOS 16.4+ / moderne Android-Browser); bei gesperrtem Bildschirm läuft die Zeit
-  beim Zurückkehren korrekt weiter, Signaltöne/Ansagen in der Zwischenzeit entfallen aber.
+  deshalb wach: nativ per Wake Lock (Android, iOS ab 18.4) und auf älteren iPhones per
+  stummem Video-Loop; bei gesperrtem Bildschirm läuft die Zeit beim Zurückkehren korrekt
+  weiter, Signaltöne/Ansagen in der Zwischenzeit entfallen aber.
 - **Installation am iPhone** nur über Safari (Chrome/Firefox auf iOS können keine PWA installieren).
 - Das in der App geänderte Vereinslogo erscheint **nicht** auf dem Launcher-Symbol; das
   Launcher-Symbol zeigt das App-Logo (dafür `scripts/make-icons.ps1` ausführen).
@@ -187,7 +192,7 @@ ringer-timer/
 ├─ styles.css            Aussehen inkl. Vollbild-Phasenfarben und Wasserzeichen
 ├─ app.js                Timer, Ton, Sprachansage, Sprachen, Farben, Vorlagen, Logo
 ├─ manifest.json  App-Name, Icons, Vollbild-Modus
-├─ sw.js                 Offline-Cache (Version matten-takt-v8)
+├─ sw.js                 Offline-Cache (Version matten-takt-v9)
 ├─ assets/
 │  ├─ app-logo.png       App-Logo (Kopfzeile, Grundlage für Icons)
 │  └─ logo.png           Standard-Vereinslogo (Wasserzeichen)

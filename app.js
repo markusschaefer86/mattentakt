@@ -11,6 +11,11 @@
   const APP_LOGO = './assets/app-logo.png';
   const DEFAULT_LOGO = './assets/logo.png';
 
+  // Winziger, stummer Video-Loop (aus NoSleep.js, MIT-Lizenz) als Ersatz für die
+  // Wake-Lock-API auf iPhones, auf denen sie in der Home-Bildschirm-App nicht greift.
+  const WAKE_VIDEO_WEBM = 'data:video/webm;base64,GkXfowEAAAAAAAAfQoaBAUL3gQFC8oEEQvOBCEKChHdlYm1Ch4EEQoWBAhhTgGcBAAAAAAAVkhFNm3RALE27i1OrhBVJqWZTrIHfTbuMU6uEFlSua1OsggEwTbuMU6uEHFO7a1OsghV17AEAAAAAAACkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmAQAAAAAAAEUq17GDD0JATYCNTGF2ZjU1LjMzLjEwMFdBjUxhdmY1NS4zMy4xMDBzpJBlrrXf3DCDVB8KcgbMpcr+RImIQJBgAAAAAAAWVK5rAQAAAAAAD++uAQAAAAAAADLXgQFzxYEBnIEAIrWcg3VuZIaFVl9WUDiDgQEj44OEAmJaAOABAAAAAAAABrCBsLqBkK4BAAAAAAAPq9eBAnPFgQKcgQAitZyDdW5khohBX1ZPUkJJU4OBAuEBAAAAAAAAEZ+BArWIQOdwAAAAAABiZIEgY6JPbwIeVgF2b3JiaXMAAAAAAoC7AAAAAAAAgLUBAAAAAAC4AQN2b3JiaXMtAAAAWGlwaC5PcmcgbGliVm9yYmlzIEkgMjAxMDExMDEgKFNjaGF1ZmVudWdnZXQpAQAAABUAAABlbmNvZGVyPUxhdmM1NS41Mi4xMDIBBXZvcmJpcyVCQ1YBAEAAACRzGCpGpXMWhBAaQlAZ4xxCzmvsGUJMEYIcMkxbyyVzkCGkoEKIWyiB0JBVAABAAACHQXgUhIpBCCGEJT1YkoMnPQghhIg5eBSEaUEIIYQQQgghhBBCCCGERTlokoMnQQgdhOMwOAyD5Tj4HIRFOVgQgydB6CCED0K4moOsOQghhCQ1SFCDBjnoHITCLCiKgsQwuBaEBDUojILkMMjUgwtCiJqDSTX4GoRnQXgWhGlBCCGEJEFIkIMGQcgYhEZBWJKDBjm4FITLQagahCo5CB+EIDRkFQCQAACgoiiKoigKEBqyCgDIAAAQQFEUx3EcyZEcybEcCwgNWQUAAAEACAAAoEiKpEiO5EiSJFmSJVmSJVmS5omqLMuyLMuyLMsyEBqyCgBIAABQUQxFcRQHCA1ZBQBkAAAIoDiKpViKpWiK54iOCISGrAIAgAAABAAAEDRDUzxHlETPVFXXtm3btm3btm3btm3btm1blmUZCA1ZBQBAAAAQ0mlmqQaIMAMZBkJDVgEACAAAgBGKMMSA0JBVAABAAACAGEoOogmtOd+c46BZDppKsTkdnEi1eZKbirk555xzzsnmnDHOOeecopxZDJoJrTnnnMSgWQqaCa0555wnsXnQmiqtOeeccc7pYJwRxjnnnCateZCajbU555wFrWmOmkuxOeecSLl5UptLtTnnnHPOOeecc84555zqxekcnBPOOeecqL25lpvQxTnnnE/G6d6cEM4555xzzjnnnHPOOeecIDRkFQAABABAEIaNYdwpCNLnaCBGEWIaMulB9+gwCRqDnELq0ehopJQ6CCWVcVJKJwgNWQUAAAIAQAghhRRSSCGFFFJIIYUUYoghhhhyyimnoIJKKqmooowyyyyzzDLLLLPMOuyssw47DDHEEEMrrcRSU2011lhr7jnnmoO0VlprrbVSSimllFIKQkNWAQAgAAAEQgYZZJBRSCGFFGKIKaeccgoqqIDQkFUAACAAgAAAAABP8hzRER3RER3RER3RER3R8RzPESVREiVREi3TMjXTU0VVdWXXlnVZt31b2IVd933d933d+HVhWJZlWZZlWZZlWZZlWZZlWZYgNGQVAAACAAAghBBCSCGFFFJIKcYYc8w56CSUEAgNWQUAAAIACAAAAHAUR3EcyZEcSbIkS9IkzdIsT/M0TxM9URRF0zRV0RVdUTdtUTZl0zVdUzZdVVZtV5ZtW7Z125dl2/d93/d93/d93/d93/d9XQdCQ1YBABIAADqSIymSIimS4ziOJElAaMgqAEAGAEAAAIriKI7jOJIkSZIlaZJneZaomZrpmZ4qqkBoyCoAABAAQAAAAAAAAIqmeIqpeIqoeI7oiJJomZaoqZoryqbsuq7ruq7ruq7ruq7ruq7ruq7ruq7ruq7ruq7ruq7ruq7ruq4LhIasAgAkAAB0JEdyJEdSJEVSJEdygNCQVQCADACAAAAcwzEkRXIsy9I0T/M0TxM90RM901NFV3SB0JBVAAAgAIAAAAAAAAAMybAUy9EcTRIl1VItVVMt1VJF1VNVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVN0zRNEwgNWQkAkAEAkBBTLS3GmgmLJGLSaqugYwxS7KWxSCpntbfKMYUYtV4ah5RREHupJGOKQcwtpNApJq3WVEKFFKSYYyoVUg5SIDRkhQAQmgHgcBxAsixAsiwAAAAAAAAAkDQN0DwPsDQPAAAAAAAAACRNAyxPAzTPAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABA0jRA8zxA8zwAAAAAAAAA0DwP8DwR8EQRAAAAAAAAACzPAzTRAzxRBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABA0jRA8zxA8zwAAAAAAAAAsDwP8EQR0DwRAAAAAAAAACzPAzxRBDzRAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAEOAAABBgIRQasiIAiBMAcEgSJAmSBM0DSJYFTYOmwTQBkmVB06BpME0AAAAAAAAAAAAAJE2DpkHTIIoASdOgadA0iCIAAAAAAAAAAAAAkqZB06BpEEWApGnQNGgaRBEAAAAAAAAAAAAAzzQhihBFmCbAM02IIkQRpgkAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAGHAAAAgwoQwUGrIiAIgTAHA4imUBAIDjOJYFAACO41gWAABYliWKAABgWZooAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAYcAAACDChDBQashIAiAIAcCiKZQHHsSzgOJYFJMmyAJYF0DyApgFEEQAIAAAocAAACLBBU2JxgEJDVgIAUQAABsWxLE0TRZKkaZoniiRJ0zxPFGma53meacLzPM80IYqiaJoQRVE0TZimaaoqME1VFQAAUOAAABBgg6bE4gCFhqwEAEICAByKYlma5nmeJ4qmqZokSdM8TxRF0TRNU1VJkqZ5niiKommapqqyLE3zPFEURdNUVVWFpnmeKIqiaaqq6sLzPE8URdE0VdV14XmeJ4qiaJqq6roQRVE0TdNUTVV1XSCKpmmaqqqqrgtETxRNU1Vd13WB54miaaqqq7ouEE3TVFVVdV1ZBpimaaqq68oyQFVV1XVdV5YBqqqqruu6sgxQVdd1XVmWZQCu67qyLMsCAAAOHAAAAoygk4wqi7DRhAsPQKEhKwKAKAAAwBimFFPKMCYhpBAaxiSEFEImJaXSUqogpFJSKRWEVEoqJaOUUmopVRBSKamUCkIqJZVSAADYgQMA2IGFUGjISgAgDwCAMEYpxhhzTiKkFGPOOScRUoox55yTSjHmnHPOSSkZc8w556SUzjnnnHNSSuacc845KaVzzjnnnJRSSuecc05KKSWEzkEnpZTSOeecEwAAVOAAABBgo8jmBCNBhYasBABSAQAMjmNZmuZ5omialiRpmud5niiapiZJmuZ5nieKqsnzPE8URdE0VZXneZ4oiqJpqirXFUXTNE1VVV2yLIqmaZqq6rowTdNUVdd1XZimaaqq67oubFtVVdV1ZRm2raqq6rqyDFzXdWXZloEsu67s2rIAAPAEBwCgAhtWRzgpGgssNGQlAJABAEAYg5BCCCFlEEIKIYSUUggJAAAYcAAACDChDBQashIASAUAAIyx1lprrbXWQGettdZaa62AzFprrbXWWmuttdZaa6211lJrrbXWWmuttdZaa6211lprrbXWWmuttdZaa6211lprrbXWWmuttdZaa6211lprrbXWWmstpZRSSimllFJKKaWUUkoppZRSSgUA+lU4APg/2LA6wknRWGChISsBgHAAAMAYpRhzDEIppVQIMeacdFRai7FCiDHnJKTUWmzFc85BKCGV1mIsnnMOQikpxVZjUSmEUlJKLbZYi0qho5JSSq3VWIwxqaTWWoutxmKMSSm01FqLMRYjbE2ptdhqq7EYY2sqLbQYY4zFCF9kbC2m2moNxggjWywt1VprMMYY3VuLpbaaizE++NpSLDHWXAAAd4MDAESCjTOsJJ0VjgYXGrISAAgJACAQUooxxhhzzjnnpFKMOeaccw5CCKFUijHGnHMOQgghlIwx5pxzEEIIIYRSSsaccxBCCCGEkFLqnHMQQgghhBBKKZ1zDkIIIYQQQimlgxBCCCGEEEoopaQUQgghhBBCCKmklEIIIYRSQighlZRSCCGEEEIpJaSUUgohhFJCCKGElFJKKYUQQgillJJSSimlEkoJJYQSUikppRRKCCGUUkpKKaVUSgmhhBJKKSWllFJKIYQQSikFAAAcOAAABBhBJxlVFmGjCRcegEJDVgIAZAAAkKKUUiktRYIipRikGEtGFXNQWoqocgxSzalSziDmJJaIMYSUk1Qy5hRCDELqHHVMKQYtlRhCxhik2HJLoXMOAAAAQQCAgJAAAAMEBTMAwOAA4XMQdAIERxsAgCBEZohEw0JweFAJEBFTAUBigkIuAFRYXKRdXECXAS7o4q4DIQQhCEEsDqCABByccMMTb3jCDU7QKSp1IAAAAAAADADwAACQXAAREdHMYWRobHB0eHyAhIiMkAgAAAAAABcAfAAAJCVAREQ0cxgZGhscHR4fICEiIyQBAIAAAgAAAAAggAAEBAQAAAAAAAIAAAAEBB9DtnUBAAAAAAAEPueBAKOFggAAgACjzoEAA4BwBwCdASqwAJAAAEcIhYWIhYSIAgIABhwJ7kPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99YAD+/6tQgKOFggADgAqjhYIAD4AOo4WCACSADqOZgQArADECAAEQEAAYABhYL/QACIBDmAYAAKOFggA6gA6jhYIAT4AOo5mBAFMAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCAGSADqOFggB6gA6jmYEAewAxAgABEBAAGAAYWC/0AAiAQ5gGAACjhYIAj4AOo5mBAKMAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCAKSADqOFggC6gA6jmYEAywAxAgABEBAAGAAYWC/0AAiAQ5gGAACjhYIAz4AOo4WCAOSADqOZgQDzADECAAEQEAAYABhYL/QACIBDmAYAAKOFggD6gA6jhYIBD4AOo5iBARsAEQIAARAQFGAAYWC/0AAiAQ5gGACjhYIBJIAOo4WCATqADqOZgQFDADECAAEQEAAYABhYL/QACIBDmAYAAKOFggFPgA6jhYIBZIAOo5mBAWsAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCAXqADqOFggGPgA6jmYEBkwAxAgABEBAAGAAYWC/0AAiAQ5gGAACjhYIBpIAOo4WCAbqADqOZgQG7ADECAAEQEAAYABhYL/QACIBDmAYAAKOFggHPgA6jmYEB4wAxAgABEBAAGAAYWC/0AAiAQ5gGAACjhYIB5IAOo4WCAfqADqOZgQILADECAAEQEAAYABhYL/QACIBDmAYAAKOFggIPgA6jhYICJIAOo5mBAjMAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCAjqADqOFggJPgA6jmYECWwAxAgABEBAAGAAYWC/0AAiAQ5gGAACjhYICZIAOo4WCAnqADqOZgQKDADECAAEQEAAYABhYL/QACIBDmAYAAKOFggKPgA6jhYICpIAOo5mBAqsAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCArqADqOFggLPgA6jmIEC0wARAgABEBAUYABhYL/QACIBDmAYAKOFggLkgA6jhYIC+oAOo5mBAvsAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCAw+ADqOZgQMjADECAAEQEAAYABhYL/QACIBDmAYAAKOFggMkgA6jhYIDOoAOo5mBA0sAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCA0+ADqOFggNkgA6jmYEDcwAxAgABEBAAGAAYWC/0AAiAQ5gGAACjhYIDeoAOo4WCA4+ADqOZgQObADECAAEQEAAYABhYL/QACIBDmAYAAKOFggOkgA6jhYIDuoAOo5mBA8MAMQIAARAQABgAGFgv9AAIgEOYBgAAo4WCA8+ADqOFggPkgA6jhYID+oAOo4WCBA+ADhxTu2sBAAAAAAAAEbuPs4EDt4r3gQHxghEr8IEK';
+  const WAKE_VIDEO_MP4 = 'data:video/mp4;base64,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';
+
   const PRESETS = {
     ringen: { prepare: 10, work: 180, rest: 60, rounds: 5 },
     bodenkampf: { prepare: 10, work: 30, rest: 30, rounds: 8 },
@@ -58,7 +63,7 @@
       installIos: 'Installieren: in Safari auf Teilen → „Zum Home-Bildschirm“ → „Hinzufügen“ tippen.',
       noteScreen: 'Der Bildschirm bleibt während des Trainings an.',
       iosHint: 'iPhone: In Safari auf Teilen → Zum Home-Bildschirm, damit der Timer wie eine App startet.',
-      versionLabel: 'Version', version: 'MattenTakt 8',
+      versionLabel: 'Version', version: 'MattenTakt 9',
       lastRound: 'Letzte Runde', round: 'Runde', pause: 'Pause', resume: 'Fortsetzen', skip: 'Überspringen', stop: 'Stopp', addRound: '+1 Runde',
       doneTitle: 'Einheit geschafft', deleteConfirm: 'Vorlage „{name}“ löschen?',
       alertImage: 'Bitte eine Bilddatei auswählen.', alertLogo: 'Logo konnte nicht gespeichert werden. Bitte ein kleineres Bild versuchen.',
@@ -85,7 +90,7 @@
       installIos: 'To install: in Safari tap Share → “Add to Home Screen” → “Add”.',
       noteScreen: 'The screen stays on during training.',
       iosHint: 'iPhone: in Safari tap Share → Add to Home Screen to launch the timer like an app.',
-      versionLabel: 'Version', version: 'MattenTakt 8',
+      versionLabel: 'Version', version: 'MattenTakt 9',
       lastRound: 'Last round', round: 'Round', pause: 'Pause', resume: 'Resume', skip: 'Skip', stop: 'Stop', addRound: '+1 round',
       doneTitle: 'Session complete', deleteConfirm: 'Delete preset “{name}”?',
       alertImage: 'Please choose an image file.', alertLogo: 'The logo could not be saved. Try a smaller image.',
@@ -112,7 +117,7 @@
       installIos: 'Pour installer : dans Safari, touchez Partager → « Sur l’écran d’accueil » → « Ajouter ».',
       noteScreen: "L'écran reste allumé pendant l'entraînement.",
       iosHint: "iPhone : dans Safari, touchez Partager → Sur l'écran d'accueil pour lancer le minuteur comme une app.",
-      versionLabel: 'Version', version: 'MattenTakt 8',
+      versionLabel: 'Version', version: 'MattenTakt 9',
       lastRound: 'Dernière manche', round: 'Manche', pause: 'Pause', resume: 'Reprendre', skip: 'Passer', stop: 'Arrêter', addRound: '+1 manche',
       doneTitle: 'Séance terminée', deleteConfirm: 'Supprimer le modèle « {name} » ?',
       alertImage: 'Veuillez choisir un fichier image.', alertLogo: "Le logo n'a pas pu être enregistré. Essayez une image plus petite.",
@@ -139,7 +144,7 @@
       installIos: 'Установка: в Safari нажмите «Поделиться» → «На экран Домой» → «Добавить».',
       noteScreen: 'Экран остаётся включённым во время тренировки.',
       iosHint: 'iPhone: в Safari нажмите «Поделиться» → «На экран Домой», чтобы запускать таймер как приложение.',
-      versionLabel: 'Версия', version: 'MattenTakt 8',
+      versionLabel: 'Версия', version: 'MattenTakt 9',
       lastRound: 'Последний раунд', round: 'Раунд', pause: 'Пауза', resume: 'Продолжить', skip: 'Пропустить', stop: 'Стоп', addRound: '+1 раунд',
       doneTitle: 'Тренировка завершена', deleteConfirm: 'Удалить шаблон «{name}»?',
       alertImage: 'Выберите файл изображения.', alertLogo: 'Не удалось сохранить логотип. Попробуйте изображение меньше.',
@@ -166,7 +171,7 @@
       installIos: 'نصب: در Safari روی اشتراک‌گذاری → «افزودن به صفحه اصلی» → «افزودن» بزنید.',
       noteScreen: 'صفحه نمایش در طول تمرین روشن می‌ماند.',
       iosHint: 'آیفون: در سافاری روی اشتراک‌گذاری → افزودن به صفحه اصلی بزنید تا تایمر مثل یک برنامه باز شود.',
-      versionLabel: 'نسخه', version: 'MattenTakt 8',
+      versionLabel: 'نسخه', version: 'MattenTakt 9',
       lastRound: 'راند آخر', round: 'راند', pause: 'توقف', resume: 'ادامه', skip: 'رد کردن', stop: 'پایان', addRound: '+۱ راند',
       doneTitle: 'تمرین تمام شد', deleteConfirm: 'قالب «{name}» حذف شود؟',
       alertImage: 'لطفاً یک فایل تصویری انتخاب کنید.', alertLogo: 'لوگو ذخیره نشد. تصویر کوچک‌تری را امتحان کنید.',
@@ -399,6 +404,11 @@
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isStandalone =
     window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const iosVersionMatch = navigator.userAgent.match(/(?:iPhone|iPad|iPod).*?OS (\d+)[_.](\d+)/);
+  const iosVersion = iosVersionMatch ? parseFloat(`${iosVersionMatch[1]}.${iosVersionMatch[2]}`) : 0;
+  // Screen Wake Lock funktioniert in iOS-Web-Apps erst ab iOS 18.4 zuverlässig;
+  // davor (und ohne Wake-Lock-Unterstützung) hält ein stummer Video-Loop den Bildschirm wach.
+  const needsWakeVideo = !('wakeLock' in navigator) || (isIOS && iosVersion < 18.4);
 
   let cfg = loadSettings();
   let run = null;
@@ -406,7 +416,10 @@
   let lastSecondBeep = null;
   let audioCtx = null;
   let masterGain = null;
+  let outputGain = null;
   let wakeLock = null;
+  let wakeVideo = null;
+  let wakeVideoActive = false;
   let deferredInstall = null;
   let logoData = readStoredLogo();
   let helpTimer = null;
@@ -554,18 +567,44 @@
   function unlockAudio() {
     const AudioCtor = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtor) return;
+    // Auf iOS den Audio-Modus "playback" setzen: Töne kommen so auch bei
+    // stummgeschaltetem Klingelton laut über den Lautsprecher.
+    if (navigator.audioSession) {
+      try {
+        navigator.audioSession.type = 'playback';
+      } catch {
+        /* optionale Verbesserung */
+      }
+    }
     if (!audioCtx) {
       audioCtx = new AudioCtor();
+      // Maximale Lautstärke: Eingang deutlich anheben, Kompressor als Begrenzer,
+      // danach ein weicher Sättiger (tanh) und ein Ausgang, der die Spitzen
+      // zuverlässig unter 1,0 hält – so wird die RMS-Lautstärke deutlich erhöht,
+      // ohne hart zu übersteuern.
       masterGain = audioCtx.createGain();
-      masterGain.gain.value = 1;
+      masterGain.gain.value = 3;
+      outputGain = audioCtx.createGain();
+      outputGain.gain.value = 1;
       const compressor = audioCtx.createDynamicsCompressor();
-      compressor.threshold.value = -18;
-      compressor.knee.value = 18;
-      compressor.ratio.value = 8;
-      compressor.attack.value = 0.002;
-      compressor.release.value = 0.2;
+      compressor.threshold.value = -12;
+      compressor.knee.value = 8;
+      compressor.ratio.value = 16;
+      compressor.attack.value = 0.001;
+      compressor.release.value = 0.15;
+      const shaper = audioCtx.createWaveShaper();
+      const samples = 4097;
+      const curve = new Float32Array(samples);
+      for (let i = 0; i < samples; i += 1) {
+        const x = (i / (samples - 1)) * 2 - 1;
+        curve[i] = (Math.tanh(3 * x) / Math.tanh(3)) * 0.98;
+      }
+      shaper.curve = curve;
+      shaper.oversample = '2x';
       masterGain.connect(compressor);
-      compressor.connect(audioCtx.destination);
+      compressor.connect(shaper);
+      shaper.connect(outputGain);
+      outputGain.connect(audioCtx.destination);
     }
     if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
   }
@@ -685,46 +724,95 @@
     // zur utterance.lang arbeiten lassen, statt fremdsprachig vorzulesen.
     if (!byLang.length) return null;
 
-    let candidates = byLang;
+    const byGender = (list) => {
+      if (cfg.voiceGender === 'female') {
+        const female = list.filter((voice) => FEMALE_HINTS.test(voice.name) || FEMALE_HINTS.test(voice.voiceURI || ''));
+        if (female.length) return female;
+      } else if (cfg.voiceGender === 'male') {
+        const male = list.filter((voice) => MALE_HINTS.test(voice.name) || MALE_HINTS.test(voice.voiceURI || ''));
+        if (male.length) return male;
+      }
+      return list;
+    };
 
-    if (cfg.voiceGender === 'female') {
-      const female = byLang.filter((voice) => FEMALE_HINTS.test(voice.name) || FEMALE_HINTS.test(voice.voiceURI || ''));
-      if (female.length) candidates = female;
-    } else if (cfg.voiceGender === 'male') {
-      const male = byLang.filter((voice) => MALE_HINTS.test(voice.name) || MALE_HINTS.test(voice.voiceURI || ''));
-      if (male.length) candidates = male;
-    }
-
-    return candidates.find((voice) => voice.localService) || candidates[0] || null;
+    // Lokale (Offline-)Stimmen klingen flüssiger als Netzwerk-Stimmen.
+    const local = byLang.filter((voice) => voice.localService);
+    if (local.length) return byGender(local)[0];
+    return byGender(byLang)[0] || null;
   }
 
-  function speak(text, { rate = 1.05 } = {}) {
-    if (!cfg.voice || !canSpeak || !text) return;
+  let speechTimer = null;
+  let speechSeq = 0;
+  let speechUtterance = null;
+
+  function warmSpeech() {
+    if (!canSpeak) return;
     try {
-      speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = LOCALES[cfg.lang] || 'de-DE';
-      const voice = pickVoice();
-      if (voice) {
-        utterance.voice = voice;
-        utterance.lang = voice.lang || utterance.lang;
-      }
-      utterance.rate = rate;
-      utterance.pitch = 1;
-      utterance.volume = 1;
-      speechSynthesis.speak(utterance);
+      speechSynthesis.getVoices();
     } catch {
-      /* Sprachausgabe ist optional */
+      /* optionale Verbesserung */
     }
+  }
+
+  // Bricht eine laufende Ansage ab und spricht dann den neuen Text – aber mit
+  // Abstand: cancel() und speak() direkt hintereinander führen auf Android zu
+  // abgehackter, ruckelnder Sprachausgabe.
+  function speak(text, { delay = 0 } = {}) {
+    if (!cfg.voice || !canSpeak || !text) return;
+    const seq = ++speechSeq;
+    clearTimeout(speechTimer);
+    speechTimer = setTimeout(() => {
+      speechTimer = null;
+      if (seq !== speechSeq || !cfg.voice) return;
+      try {
+        const synth = speechSynthesis;
+        const interrupted = synth.speaking || synth.pending;
+        if (interrupted) synth.cancel();
+
+        const start = () => {
+          if (seq !== speechSeq || !cfg.voice) return;
+          try {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = LOCALES[cfg.lang] || 'de-DE';
+            const voice = pickVoice();
+            if (voice) {
+              utterance.voice = voice;
+              utterance.lang = voice.lang || utterance.lang;
+            }
+            utterance.rate = 1;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            // Referenz festhalten: sonst kann der Browser die Ansage abbrechen.
+            speechUtterance = utterance;
+            utterance.onend = () => {
+              if (speechUtterance === utterance) speechUtterance = null;
+            };
+            utterance.onerror = utterance.onend;
+            synth.speak(utterance);
+          } catch {
+            /* Sprachausgabe ist optional */
+          }
+        };
+
+        if (interrupted) setTimeout(start, 140);
+        else start();
+      } catch {
+        /* Sprachausgabe ist optional */
+      }
+    }, delay);
   }
 
   function stopSpeech() {
+    speechSeq += 1;
+    clearTimeout(speechTimer);
+    speechTimer = null;
     if (!canSpeak) return;
     try {
-      speechSynthesis.cancel();
+      if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
     } catch {
       /* ignorieren */
     }
+    speechUtterance = null;
   }
 
   function phaseCue(phase) {
@@ -733,17 +821,18 @@
       whistle({ delay: 0.24, duration: 0.5, volume: 0.62 });
       buzz([90, 60, 130]);
       if (!cfg.voice) return;
-      if (run.round === 1) speak(t('spokenGo'));
-      else if (run.round === run.totalRounds) speak(t('spokenLast'));
-      else speak(t('spokenRound', { n: run.round }));
+      // Erst nach der Pfeife sprechen, damit sich Ton und Stimme nicht überlagern.
+      if (run.round === 1) speak(t('spokenGo'), { delay: 700 });
+      else if (run.round === run.totalRounds) speak(t('spokenLast'), { delay: 700 });
+      else speak(t('spokenRound', { n: run.round }), { delay: 700 });
     } else if (phase === 'rest') {
       whistle({ duration: 0.55, volume: 0.58, base: 2250 });
       buzz([190]);
-      speak(t('rest'));
+      speak(t('rest'), { delay: 500 });
     } else if (phase === 'prepare') {
       tone(660, 0.1, { volume: 0.32 });
       tone(880, 0.14, { volume: 0.34, delay: 0.14 });
-      speak(t('prepare'));
+      speak(t('prepare'), { delay: 220 });
     }
   }
 
@@ -752,26 +841,106 @@
     bellStrike(0.52);
     bellStrike(1.04, 0.46);
     buzz([160, 70, 160, 70, 360]);
-    speak(t('spokenDone'));
+    speak(t('spokenDone'), { delay: 450 });
   }
 
   /* ------------------------------------------------------------------ *
    *  Bildschirm wach halten
    * ------------------------------------------------------------------ */
 
-  async function keepScreenAwake() {
-    if (!('wakeLock' in navigator) || wakeLock || !run) return;
+  // NoSleep-Prinzip: Ein winziger, stummer Video-Loop hält den Bildschirm auf
+  // iPhones wach, auf denen die Wake-Lock-API (noch) nicht greift – vor allem
+  // in der Home-Bildschirm-App unter iOS 16.4–18.3.
+  function ensureWakeVideo() {
+    if (wakeVideo) return wakeVideo;
+    const video = document.createElement('video');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('muted', '');
+    video.setAttribute('aria-hidden', 'true');
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    video.tabIndex = -1;
+    const addSource = (type, dataUri) => {
+      const source = document.createElement('source');
+      source.type = type;
+      source.src = dataUri;
+      video.appendChild(source);
+    };
+    addSource('video/webm', WAKE_VIDEO_WEBM);
+    addSource('video/mp4', WAKE_VIDEO_MP4);
+    video.addEventListener('loadedmetadata', () => {
+      if (video.duration <= 1.5) {
+        video.loop = true;
+      } else {
+        video.addEventListener('timeupdate', () => {
+          if (video.currentTime > 0.5) video.currentTime = Math.random() * 0.4;
+        });
+      }
+    });
+    wakeVideo = video;
+    return video;
+  }
+
+  function startWakeFallback() {
+    if (!run) return;
     try {
-      wakeLock = await navigator.wakeLock.request('screen');
-      wakeLock.addEventListener('release', () => {
-        wakeLock = null;
-      });
+      const video = ensureWakeVideo();
+      if (!video.paused) {
+        wakeVideoActive = true;
+        return;
+      }
+      wakeVideoActive = true;
+      const promise = video.play();
+      if (promise && typeof promise.catch === 'function') {
+        promise.catch(() => {
+          wakeVideoActive = false;
+        });
+      }
     } catch {
-      wakeLock = null;
+      wakeVideoActive = false;
     }
   }
 
+  function stopWakeFallback() {
+    wakeVideoActive = false;
+    if (!wakeVideo) return;
+    try {
+      wakeVideo.pause();
+    } catch {
+      /* ignorieren */
+    }
+  }
+
+  async function requestNativeWakeLock() {
+    if (!('wakeLock' in navigator) || wakeLock || !run || document.visibilityState !== 'visible') return;
+    try {
+      const lock = await navigator.wakeLock.request('screen');
+      if (!run) {
+        lock.release().catch(() => {});
+        return;
+      }
+      wakeLock = lock;
+      lock.addEventListener('release', () => {
+        if (wakeLock === lock) wakeLock = null;
+      });
+    } catch {
+      wakeLock = null;
+      // Native Sperre abgelehnt (z. B. älteres iOS im Home-Bildschirm-Modus):
+      // auf den Video-Loop ausweichen.
+      if (run) startWakeFallback();
+    }
+  }
+
+  function keepScreenAwake() {
+    if (!run) return;
+    if (needsWakeVideo) startWakeFallback();
+    requestNativeWakeLock();
+  }
+
   async function releaseScreen() {
+    stopWakeFallback();
     if (!wakeLock) return;
     try {
       await wakeLock.release();
@@ -789,6 +958,17 @@
       tick();
     }
   });
+
+  // Durfte der Browser das Wach-Video beim Start noch nicht abspielen, wird das
+  // beim nächsten Tippen nachgeholt (dann ist Autoplay erlaubt).
+  document.addEventListener(
+    'pointerdown',
+    () => {
+      if (!run || run.paused) return;
+      if (needsWakeVideo || wakeVideo) startWakeFallback();
+    },
+    true
+  );
 
   /* ------------------------------------------------------------------ *
    *  Timer-Logik
@@ -940,7 +1120,7 @@
         tone(seconds === 1 ? 1175 : 740, 0.09, { volume: 0.4 });
         buzz(25);
         if ((run.phase === 'prepare' || run.phase === 'rest') && cfg.voice) {
-          speak(String(seconds), { rate: 1 });
+          speak(String(seconds));
         }
       }
     }
@@ -1015,7 +1195,7 @@
     tone(880, 0.08, { volume: 0.35 });
     tone(1175, 0.1, { volume: 0.35, delay: 0.09 });
     buzz(40);
-    speak(t('extraRound'));
+    speak(t('extraRound'), { delay: 200 });
     render();
   }
 
@@ -1576,6 +1756,15 @@
    * ------------------------------------------------------------------ */
 
   iosHint.hidden = !(isIOS && !isStandalone);
+
+  if (canSpeak) {
+    warmSpeech();
+    try {
+      speechSynthesis.addEventListener('voiceschanged', warmSpeech);
+    } catch {
+      /* optionale Verbesserung */
+    }
+  }
 
   applyColors();
   applyLanguage();

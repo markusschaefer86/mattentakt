@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Packt die gehostete Fassung als ZIP (fuer Netlify Drop o. ae.).
+"""Packt die gehostete Fassung als ZIP (fuer GitHub Pages o. ae.).
 
 Erzeugt dist/matten-takt-website.zip mit allen Dateien im Wurzelverzeichnis.
 """
